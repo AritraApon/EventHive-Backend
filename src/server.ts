@@ -1,4 +1,4 @@
-
+import type {} from "./types/express.js";
 import app from "./app.js";
 import { env } from "./config/env.js";
 import { initDB } from "./config/db.js";
