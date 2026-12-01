@@ -1,10 +1,15 @@
-import app from "./app";
-import { env } from "./config/env";
-import { initDB } from "./config/db";
+import app from "./app.js";
+import { env } from "./config/env.js";
+import { initDB } from "./config/db.js";
 
-const start = async () => {
-  await initDB();
-  app.listen(env.PORT, () => console.log(`Server running on port ${env.PORT}`));
-};
 
-start();
+if (!process.env.VERCEL) {
+  const start = async () => {
+    await initDB();
+    app.listen(env.PORT, () => console.log(`Server running on port ${env.PORT}`));
+  };
+  start();
+}
+
+
+export default app;
