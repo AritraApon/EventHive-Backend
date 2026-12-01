@@ -88,3 +88,57 @@ export const getEventById = async (req: Request, res: Response, next: NextFuncti
     next(err);
   }
 };
+
+export const updateEvent = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const id = Number(req.params.id);
+    if (isNaN(id)) {
+      throw new AppError(400, "Invalid event id");
+    }
+
+    const data = req.body;
+
+    if (typeof data.total_seats !== "undefined" &&
+        (typeof data.total_seats !== "number" || data.total_seats <= 0)) {
+      throw new AppError(400, "Validation Error", [
+        { field: "total_seats", message: "Must be greater than 0" },
+      ]);
+    }
+
+    if (typeof data.price !== "undefined" &&
+        (typeof data.price !== "number" || data.price < 0)) {
+      throw new AppError(400, "Validation Error", [
+        { field: "price", message: "Must be 0 or greater" },
+      ]);
+    }
+
+    const event = await eventService.updateEvent(id, data);
+
+    res.status(200).json({
+      success: true,
+      message: "Event updated successfully",
+      data: event,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const deleteEvent = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const id = Number(req.params.id);
+    if (isNaN(id)) {
+      throw new AppError(400, "Invalid event id");
+    }
+
+    await eventService.deleteEvent(id);
+
+    res.status(200).json({
+      success: true,
+      message: "Event deleted successfully",
+      data: null,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
