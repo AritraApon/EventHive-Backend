@@ -42,7 +42,7 @@ export const createEvent = async (req: Request, res: Response, next: NextFunctio
 
     const event = await eventService.createEvent(
       { title, description, category, date, location, total_seats, price },
-      req.user!.id
+      (req as any).user.id
     );
 
     res.status(201).json({

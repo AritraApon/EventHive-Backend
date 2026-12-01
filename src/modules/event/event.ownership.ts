@@ -14,7 +14,7 @@ export const requireEventOwner = async (
     const result = await pool.query("SELECT organizer_id FROM events WHERE id = $1", [id]);
     if (result.rows.length === 0) throw new AppError(404, "Event not found");
 
-    if (result.rows[0].organizer_id !== req.user!.id) {
+    if (result.rows[0].organizer_id !== (req as any).user.id) {
       throw new AppError(403, "Forbidden: You do not own this event");
     }
 

@@ -20,7 +20,7 @@ export const bookEvent = async (req: Request, res: Response, next: NextFunction)
 
     const booking = await bookingService.bookEvent(
       { event_id, tickets_booked },
-      req.user!.id
+      (req as any).user.id
     );
 
     res.status(201).json({
@@ -35,7 +35,7 @@ export const bookEvent = async (req: Request, res: Response, next: NextFunction)
 
 export const getUserBookings = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const bookings = await bookingService.getUserBookings(req.user!.id);
+    const bookings = await bookingService.getUserBookings((req as any).user.id);
 
     res.status(200).json({
       success: true,
@@ -52,7 +52,7 @@ export const cancelBooking = async (req: Request, res: Response, next: NextFunct
     const id = Number(req.params.id);
     if (isNaN(id)) throw new AppError(400, "Invalid booking id");
 
-    const booking = await bookingService.cancelBooking(id, req.user!.id);
+    const booking = await bookingService.cancelBooking(id, (req as any).user.id);
 
     res.status(200).json({
       success: true,
